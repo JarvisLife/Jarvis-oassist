@@ -19,15 +19,15 @@ jobs:
       - name: Extract project
         run: |
           mkdir -p /tmp/jarvis-src
-          unzip -q "Jarvis NF.zip" -d /tmp/jarvis-src
+          unzip -q "Jarvis_New.zip" -d /tmp/jarvis-src
 
-          if [ -d "/tmp/jarvis-src/Jarvis NF" ]; then
-            cp -a "/tmp/jarvis-src/Jarvis NF/." .
+          if [ -d "/tmp/jarvis-src/Jarvis_New" ]; then
+            cp -a "/tmp/jarvis-src/Jarvis_New /." .
           else
             cp -a /tmp/jarvis-src/. .
           fi
 
-          rm -f "Jarvis NF.zip"
+          rm -f "Jarvis_New.zip"
 
       - name: Save extracted files
         run: |
