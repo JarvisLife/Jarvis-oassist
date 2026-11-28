@@ -19,10 +19,14 @@ jobs:
       - name: Extract project
         run: |
           mkdir -p /tmp/jarvis-src
+          unzip -t "Jarvis_New.zip"
           unzip -q "Jarvis_New.zip" -d /tmp/jarvis-src
 
-          if [ -d "/tmp/jarvis-src/Jarvis_New" ]; then
-            cp -a "/tmp/jarvis-src/Jarvis_New /." .
+          shopt -s dotglob nullglob
+          items=(/tmp/jarvis-src/*)
+
+          if [ "${#items[@]}" -eq 1 ] && [ -d "${items[0]}" ]; then
+            cp -a "${items[0]}/." .
           else
             cp -a /tmp/jarvis-src/. .
           fi
