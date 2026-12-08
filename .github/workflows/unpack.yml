@@ -19,35 +19,17 @@ jobs:
         with:
           token: ${{ secrets.JARVIS_TOKEN }}
           persist-credentials: true
-      - name: Extract project
-        run: |
-          set -eux
-          mkdir -p /tmp/jarvis-src
-          ls -lh
-          unzip -t "Jarvis_New.zip"
-          unzip -q "Jarvis_New.zip" -d /tmp/jarvis-src
-          find /tmp/jarvis-src -maxdepth 3 -type d | head -80
-          shopt -s dotglob nullglob
-          items=(/tmp/jarvis-src/*)
-          if [ "${#items[@]}" -eq 1 ] && [ -d "${items[0]}" ]; then
-            cp -a "${items[0]}/." .
-          else
-            cp -a /tmp/jarvis-src/. .
-          fi
-          rm -f "Jarvis_New.zip"
 
-      - name: Save extracted files
+      - name: Fix Gradle permissions
         run: |
           set -eux
           chmod +x gradlew
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git status --short
-          git add -A
-          git diff --cached --stat
+          git add gradlew
           if ! git diff --cached --quiet; then
-            git commit -m "Extract JARVIS project"
+            git commit -m "Fix Gradle permissions"
             git push origin HEAD
           else
-            echo "No changes to save"
+            echo "Gradle permissions already fixed"
           fi
