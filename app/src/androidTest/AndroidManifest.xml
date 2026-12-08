@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application>
+        <receiver
+            android:name="ru.outsideproarts.oassist.notify.ReplyNotificationFixture"
+            android:exported="true" />
+        <activity
+            android:name="ru.outsideproarts.oassist.vis.SessionBindProbeActivity"
+            android:exported="true" />
+        <activity
+            android:name="ru.outsideproarts.oassist.vis.AssistScreenFixtureActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+        <service
+            android:name="ru.outsideproarts.oassist.speech.RecognitionServiceFixture"
+            android:exported="true"
+            android:permission="android.permission.BIND_RECOGNITION_SERVICE">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.speech"
+                android:resource="@xml/test_recognition_service" />
+        </service>
+        <service
+            android:name="ru.outsideproarts.oassist.speech.AlternateRecognitionServiceFixture"
+            android:exported="true"
+            android:permission="android.permission.BIND_RECOGNITION_SERVICE">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.speech"
+                android:resource="@xml/test_recognition_service" />
+        </service>
+    </application>
+</manifest>

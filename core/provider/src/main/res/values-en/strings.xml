@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="provider_error_auth">Invalid API key or access denied</string>
+    <string name="provider_error_free_tier">Free OpenCode models work only inside the OpenCode client - pick a paid model</string>
+    <string name="provider_error_region_blocked">The model is not available in your region (provider restriction)</string>
+    <string name="provider_error_model_deprecated">The model is deprecated. Use: %1$s</string>
+    <string name="provider_error_model_deprecated_plain">The model is deprecated - pick another one</string>
+    <string name="provider_error_model_protocol">The model does not support this protocol - check Model protocol in mode settings</string>
+    <string name="provider_error_model_access">Model access is disabled for this API key</string>
+    <string name="provider_error_upstream_unavailable">The model service is temporarily unavailable - try again later</string>
+    <string name="provider_error_not_found">Endpoint not found — check Base URL</string>
+    <string name="provider_error_http">HTTP error %1$d</string>
+    <string name="provider_error_network">Network unavailable or server not responding</string>
+    <string name="provider_error_protocol">Unsupported response format</string>
+    <string name="provider_error_prompt_blocked">The provider blocked the prompt. No reason was specified.</string>
+    <string name="provider_error_prompt_blocked_safety">The provider blocked the prompt for safety reasons.</string>
+    <string name="provider_error_prompt_blocked_blocklist">The provider blocked the prompt because it contains blocked terms.</string>
+    <string name="provider_error_prompt_blocked_prohibited">The provider blocked the prompt because it contains prohibited content.</string>
+    <string name="provider_error_not_supported">Provider type is not supported yet</string>
+    <string name="provider_error_no_provider">Provider is not configured — open Settings</string>
+    <string name="provider_error_no_model">Model is not selected — refresh the model list</string>
+    <string name="provider_error_name_required">Name is required</string>
+    <string name="provider_error_base_url_required">Base URL is required</string>
+    <string name="provider_error_base_url_invalid">Invalid Base URL</string>
+    <string name="provider_stream_truncated">Response was cut off — it may be truncated</string>
+    <string name="provider_error_model_not_chat">This model does not support chat. Select another model.</string>
+    <string name="provider_error_provider_changed">Provider settings have changed. Reopen the profile and save again.</string>
+    <string name="provider_error_thinking_unknown">The supported thinking mode is unknown. Refresh the provider’s model catalog.</string>
+    <string name="provider_error_thinking_unsupported">This model does not support the available thinking modes. Clear the Thinking flag or select another model.</string>
+    <string name="provider_error_model_override_invalid">The model field in additional parameters must be a nonempty string.</string>
+</resources>
