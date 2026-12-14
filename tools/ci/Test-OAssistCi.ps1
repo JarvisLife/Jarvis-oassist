@@ -84,7 +84,7 @@ try {
             Assert-True ((Test-Path -LiteralPath $result.ApkPath) -and (Test-Path -LiteralPath $result.Sha256Path)) 'Signed APK and checksum published'
             Assert-True (((Get-FileHash -LiteralPath $output -Algorithm SHA256).Hash.ToLowerInvariant()) -ceq ((Get-Content -LiteralPath $result.Sha256Path -Raw).Split(' ')[0])) 'Published checksum'
             Assert-Throws { New-OAssistSignedApk @params } 'Existing output cannot be overwritten'
-            $originalFingerprint = '9a94d8a6cdd03884184da0a52afe27f93acae5b450d59c7e2703f8102381d7af'
+            $originalFingerprint = '5d4770a2ec3fa5666da8573b02ea4a5f1e88a601ef9e51821571e76f7b897ac3'
             Assert-Throws { Confirm-OAssistApk $output $BuildToolsDirectory 3 '1.1' Release $originalFingerprint } 'Original certificate no longer matches'
             Assert-Throws { Confirm-OAssistApk $output $BuildToolsDirectory 4 '1.1' Release $fingerprint } 'Wrong version'
             Assert-True (@(Get-ChildItem -LiteralPath $runnerTemp -Force).Count -eq 0) 'Signing temporary directory removed'
