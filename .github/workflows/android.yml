@@ -11,7 +11,7 @@ permissions:
 env:
   # Keep both channels in this workflow: run_number is scoped to a workflow.
   VERSION_CODE_BASE: '1000'
-  SIGNING_CERTIFICATE_SHA256: 9a94d8a6cdd03884184da0a52afe27f93acae5b450d59c7e2703f8102381d7af
+  SIGNING_CERTIFICATE_SHA256: 5d4770a2ec3fa5666da8573b02ea4a5f1e88a601ef9e51821571e76f7b897ac3
 
 jobs:
   metadata:
